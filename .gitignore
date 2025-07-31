@@ -1,0 +1,50 @@
+# Qt/Make
+*.o
+*.obj
+*.so
+*.a
+*.dll
+*.exe
+*.user
+*.pro.user
+*.qmake.stash
+*.qmake.cache
+moc_*
+ui_*.h
+qrc_*.cpp
+
+# Build output
+network_manager_gui
+*.rpm
+*.tar.gz
+*.log
+*.bak
+*.swp
+*.swo
+*.tmp
+*.out
+
+# Qt Creator
+*.autosave
+
+# RPM build
+rpm_build/
+~/rpmbuild/
+build/
+deploy/
+dist/
+*.tar
+*.gz
+
+# System
+.DS_Store
+Thumbs.db
+
+# VSCode/Cursor/IDE
+.vscode/
+.idea/
+*.code-workspace
+.cursor/
+
+# Backup
+*~

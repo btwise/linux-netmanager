@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>resources/net_connected.png</file>
+        <file>resources/net_disconnected.png</file>
+        <file>resources/wifi_connected.png</file>
+        <file>resources/wifi_disconnected.png</file>
+        <file>resources/view.png</file>
+        <file>resources/small_connected.png</file>
+        <file>resources/small_disconnected.png</file>
+        <file>resources/small_wifi_connected.png</file>
+        <file>resources/small_wifi_disconnected.png</file>
+        <file>resources/dp.png</file>
+        <file>resources/logo.png</file>
+    </qresource>
+</RCC> 
