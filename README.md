@@ -350,4 +350,4 @@ rpm -qpR network-manager-gui-1.0.0-1.x86_64.rpm
 
 **注意**: 本项目需要 root 权限来修改网络配置。请确保在受信任的环境中使用。
 
-**支持**: 如有问题，请在 [GitHub Issues](https://github.com/btwise/linux-netmanager/issues) 中提交。 
+**支持**: 如有问题，请在 [GitHub Issues](https://github.com/btwise/linux-netmanager/issues) 中提交。
