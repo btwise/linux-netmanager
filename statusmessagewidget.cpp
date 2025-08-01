@@ -24,7 +24,7 @@ void StatusMessageWidget::paintEvent(QPaintEvent *event)
 
     // No background fill here, let it be transparent
 
-    painter.setPen(Qt::black); // Set text color to black
+    painter.setPen(palette().color(QPalette::WindowText)); // 让文本颜色自动适配主题
     painter.drawText(rect(), Qt::AlignVCenter | Qt::AlignLeft, m_text);
 }
 

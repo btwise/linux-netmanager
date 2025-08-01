@@ -68,14 +68,14 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     setWindowTitle(QString("%1 状态").arg(devInfo.name));
     setFixedSize(470, 600);
     setFixedSize(this->size());
-    setStyleSheet("QDialog { background: #f5f6fa; }");
+    // setStyleSheet("QDialog { background: #f5f6fa; }"); // 移除背景色，交由系统主题适配
     QFont baseFont("微软雅黑", 10);
     this->setFont(baseFont);
     m_deviceName = devInfo.name;
 
     // ===== 主内容面板 =====
     QFrame *mainPanel = new QFrame(this);
-    mainPanel->setStyleSheet("background: #fff; border-radius: 0; border: none;");
+    // mainPanel->setStyleSheet("background: #fff; border-radius: 0; border: none;"); // 移除背景色
     QVBoxLayout *panelLayout = new QVBoxLayout(mainPanel);
     panelLayout->setContentsMargins(12, 24, 24, 24);
     panelLayout->setSpacing(0);
@@ -83,11 +83,11 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     // ===== 常规区 =====
     QLabel *labelGeneralTitle = new QLabel("常规", this);
     labelGeneralTitle->setFont(QFont(baseFont.family(), 11, QFont::Bold));
-    labelGeneralTitle->setStyleSheet("color: #222;");
+    // labelGeneralTitle->setStyleSheet("color: #222;"); // 移除字体色
     panelLayout->addWidget(labelGeneralTitle);
     QFrame *lineGeneral = new QFrame(this);
     lineGeneral->setFrameShape(QFrame::HLine);
-    lineGeneral->setStyleSheet("color: #e0e0e0; background: #e0e0e0; height:1px;");
+    // lineGeneral->setStyleSheet("color: #e0e0e0; background: #e0e0e0; height:1px;"); // 移除背景色
     panelLayout->addWidget(lineGeneral);
     panelLayout->addSpacing(8);
     // 连接信息
@@ -144,12 +144,12 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     for (int i = 0; i < leftLabels.size(); ++i) {
         QLabel *l = new QLabel(leftLabels[i], this);
         l->setFont(labelFont);
-        l->setStyleSheet("color: #222;");
+        // l->setStyleSheet("color: #222;"); // 移除字体色
         l->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
         infoGrid->addWidget(l, i, 0);
         QLabel *v = new QLabel(rightValues[i], this);
         v->setFont(valueFont);
-        v->setStyleSheet("color: #222;");
+        // v->setStyleSheet("color: #222;"); // 移除字体色
         v->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         infoGrid->addWidget(v, i, 1);
     }
@@ -160,8 +160,8 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     QPushButton *btnDetail = new QPushButton("详细信息(E)...", this);
     btnDetail->setFixedSize(140, 32);
     btnDetail->setFont(QFont(baseFont.family(), 10));
-    QString btnStyle = "QPushButton { background: #f5f6fa; border: 1px solid #d0d0d0; border-radius: 6px; } QPushButton:hover { background: #e6f0fa; }";
-    btnDetail->setStyleSheet(btnStyle);
+    // QString btnStyle = "QPushButton { background: #f5f6fa; border: 1px solid #d0d0d0; border-radius: 6px; } QPushButton:hover { background: #e6f0fa; }";
+    // btnDetail->setStyleSheet(btnStyle); // 让按钮自动适配主题
     detailBtnLayout->addWidget(btnDetail, 0, Qt::AlignLeft);
     detailBtnLayout->addStretch();
     panelLayout->addLayout(detailBtnLayout);
@@ -170,11 +170,11 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     // ===== 活动区 =====
     QLabel *labelActivityTitle = new QLabel("活动", this);
     labelActivityTitle->setFont(QFont(baseFont.family(), 11, QFont::Bold));
-    labelActivityTitle->setStyleSheet("color: #222;");
+    // labelActivityTitle->setStyleSheet("color: #222;"); // 让标题自动适配主题
     panelLayout->addWidget(labelActivityTitle);
     QFrame *lineActivity = new QFrame(this);
     lineActivity->setFrameShape(QFrame::HLine);
-    lineActivity->setStyleSheet("color: #e0e0e0; background: #e0e0e0; height:1px;");
+    // lineActivity->setStyleSheet("color: #e0e0e0; background: #e0e0e0; height:1px;"); // 让分割线自动适配主题
     panelLayout->addWidget(lineActivity);
     panelLayout->addSpacing(8);
     // 活动内容
@@ -182,14 +182,14 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     iconRow->addStretch();
     QLabel *labelTx = new QLabel("已发送", this);
     labelTx->setFont(labelFont);
-    labelTx->setStyleSheet("color: #222;");
+    // labelTx->setStyleSheet("color: #222;"); // 让标签自动适配主题
     iconRow->addWidget(labelTx);
     iconRow->addSpacing(8);
     QFrame *lineLeft = new QFrame(this);
     lineLeft->setFrameShape(QFrame::HLine);
     lineLeft->setFixedWidth(40);
     lineLeft->setFixedHeight(2);
-    lineLeft->setStyleSheet("color: #b0b0b0; background: #b0b0b0;");
+    // lineLeft->setStyleSheet("color: #b0b0b0; background: #b0b0b0;"); // 让分割线自动适配主题
     iconRow->addWidget(lineLeft);
     iconRow->addSpacing(8);
     QLabel *iconLabel = new QLabel(this);
@@ -202,12 +202,12 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     lineRight->setFrameShape(QFrame::HLine);
     lineRight->setFixedWidth(40);
     lineRight->setFixedHeight(2);
-    lineRight->setStyleSheet("color: #b0b0b0; background: #b0b0b0;");
+    // lineRight->setStyleSheet("color: #b0b0b0; background: #b0b0b0;"); // 让分割线自动适配主题
     iconRow->addWidget(lineRight);
     iconRow->addSpacing(8);
     QLabel *labelRx = new QLabel("已接收", this);
     labelRx->setFont(labelFont);
-    labelRx->setStyleSheet("color: #222;");
+    // labelRx->setStyleSheet("color: #222;"); // 让标签自动适配主题
     iconRow->addWidget(labelRx);
     iconRow->addStretch();
     panelLayout->addLayout(iconRow);
@@ -218,20 +218,20 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     bytesRow->setSpacing(0);
     QLabel *labelBytesTitle = new QLabel("字节:", this);
     labelBytesTitle->setFont(labelFont);
-    labelBytesTitle->setStyleSheet("color: #222;");
+    // labelBytesTitle->setStyleSheet("color: #222;"); // 让标签自动适配主题
     QFont bytesFont(baseFont.family(), 11, QFont::Bold);
     QLabel *labelTxBytes = new QLabel("0", this);
     labelTxBytes->setFont(bytesFont);
-    labelTxBytes->setStyleSheet("color: #222;");
+    // labelTxBytes->setStyleSheet("color: #222;"); // 让标签自动适配主题
     QFrame *vLine = new QFrame(this);
     vLine->setFrameShape(QFrame::VLine);
     vLine->setFrameShadow(QFrame::Sunken);
     vLine->setFixedWidth(2);
     vLine->setFixedHeight(20);
-    vLine->setStyleSheet("color: #b0b0b0; background: #b0b0b0;");
+    // vLine->setStyleSheet("color: #b0b0b0; background: #b0b0b0;"); // 让分割线自动适配主题
     QLabel *labelRxBytes = new QLabel("0", this);
     labelRxBytes->setFont(bytesFont);
-    labelRxBytes->setStyleSheet("color: #222;");
+    // labelRxBytes->setStyleSheet("color: #222;"); // 让标签自动适配主题
     QWidget *centerWidget = new QWidget(this);
     QHBoxLayout *centerLayout = new QHBoxLayout(centerWidget);
     centerLayout->setContentsMargins(0, 0, 0, 0);
@@ -269,22 +269,23 @@ NetworkStatusDialog::NetworkStatusDialog(const ConnectionInfo &connInfo, const D
     btnProperty->setFixedSize(100, 36);
     btnProperty->setFont(btnFont);
     btnProperty->setIcon(QIcon(":/icons/resources/dp.png"));
-    btnProperty->setStyleSheet(btnStyle);
+    // QString btnStyle = "QPushButton { background: #f5f6fa; border: 1px solid #d0d0d0; border-radius: 6px; } QPushButton:hover { background: #e6f0fa; }";
+    // btnProperty->setStyleSheet(btnStyle); // 让按钮自动适配主题
     QPushButton *btnDisable = new QPushButton("禁用(D)", this);
     btnDisable->setFixedSize(100, 36);
     btnDisable->setFont(btnFont);
     btnDisable->setIcon(QIcon(":/icons/resources/dp.png"));
-    btnDisable->setStyleSheet(btnStyle);
+    // btnDisable->setStyleSheet(btnStyle); // 让按钮自动适配主题
     QPushButton *btnDiagnose = new QPushButton("诊断(G)", this);
     btnDiagnose->setFixedSize(100, 36);
     btnDiagnose->setFont(btnFont);
     btnDiagnose->setIcon(style()->standardIcon(QStyle::SP_MessageBoxInformation));
-    btnDiagnose->setStyleSheet(btnStyle);
+    // btnDiagnose->setStyleSheet(btnStyle); // 让按钮自动适配主题
     QPushButton *btnClose = new QPushButton("关闭(C)", this);
     btnClose->setFixedSize(100, 36);
     btnClose->setFont(btnFont);
     btnClose->setIcon(style()->standardIcon(QStyle::SP_DialogCloseButton));
-    btnClose->setStyleSheet(btnStyle);
+    // btnClose->setStyleSheet(btnStyle); // 让按钮自动适配主题
     // 第一行：操作按钮左对齐
     QHBoxLayout *opLayout = new QHBoxLayout;
     opLayout->setContentsMargins(12, 0, 0, 0);

@@ -65,8 +65,9 @@ IPv4PropertyDialog::IPv4PropertyDialog(const ConnectionInfo &connInfo, const Dev
     editIP->setFont(labelFont);
     editMask->setFont(labelFont);
     editGW->setFont(labelFont);
-    QString editQss = "QLineEdit { border: 1px solid #A0A0A0; border-radius: 2px; background: white; }"
-                      "QLineEdit:disabled { background: #F0F0F0; color: #A0A0A0; }";
+    // 移除硬编码的背景色，让Qt自动适应系统主题
+    QString editQss = "QLineEdit { border: 1px solid #A0A0A0; border-radius: 2px; }"
+                      "QLineEdit:disabled { color: #A0A0A0; }";
     editIP->setStyleSheet(editQss);
     editMask->setStyleSheet(editQss);
     editGW->setStyleSheet(editQss);
@@ -119,7 +120,8 @@ IPv4PropertyDialog::IPv4PropertyDialog(const ConnectionInfo &connInfo, const Dev
     // --- IP分组框 ---
     QGroupBox *groupIP = new QGroupBox("IP地址设置", this);
     groupIP->setFont(boldFont);
-    groupIP->setStyleSheet("QGroupBox { border: 1px solid #A0A0A0; border-radius: 4px; margin-top: 6px; } QGroupBox::title { subcontrol-origin: margin; left: 10px; top: -6px; background: white; padding: 0 4px; }");
+    // 移除硬编码的背景色，让Qt自动适应系统主题
+    groupIP->setStyleSheet("QGroupBox { border: 1px solid #A0A0A0; border-radius: 4px; margin-top: 6px; } QGroupBox::title { subcontrol-origin: margin; left: 10px; top: -6px; padding: 0 4px; }");
     groupIP->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
     QVBoxLayout *ipVBox = new QVBoxLayout(groupIP);
     ipVBox->setContentsMargins(12, 12, 12, 12);

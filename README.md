@@ -351,3 +351,18 @@ rpm -qpR network-manager-gui-1.0.0-1.x86_64.rpm
 **注意**: 本项目需要 root 权限来修改网络配置。请确保在受信任的环境中使用。
 
 **支持**: 如有问题，请在 [GitHub Issues](https://github.com/btwise/linux-netmanager/issues) 中提交。
+
+# 【Debian/Ubuntu/Deepin 环境依赖安装】
+# 推荐在非RHEL环境下使用如下命令安装所有编译和主题适配依赖：
+#
+# sudo apt update
+# sudo apt install -y build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake qttools5-dev-tools libpolkit-qt5-1-dev pkg-config qt5-gtk-platformtheme libpolkit-qt5-1-dev
+#
+# 如需主题自动适配浅色/深色，建议在 ~/.profile 或 ~/.zshrc 中加入：
+# export QT_QPA_PLATFORMTHEME=gtk3
+#
+# 编译运行：
+# /usr/lib/qt5/bin/qmake
+# make -j$(nproc)
+# ./network_manager_gui
+#

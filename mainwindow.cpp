@@ -189,11 +189,11 @@
         tableWidgetNetwork->setShowGrid(false); // 关闭表格线
         tableWidgetNetwork->setAlternatingRowColors(false);
         tableWidgetNetwork->setFrameShape(QFrame::NoFrame);
+        // 移除硬编码的样式表，让Qt自动适应系统主题
         tableWidgetNetwork->setStyleSheet(
-            "QTableWidget { border: none; background: white; selection-background-color: #e5e5e5; selection-color: black; } "
-            "QTableWidget::item:selected { background: #e5e5e5; color: black; border: none; } "
+            "QTableWidget { border: none; } "
             "QTableWidget::item { border: none; } "
-            "QHeaderView::section { background: #f5f5f5; font-weight: bold; border: none; } "
+            "QHeaderView::section { font-weight: bold; border: none; } "
         );
         tableWidgetNetwork->setIconSize(QSize(20, 20)); // 保证小图标显示
         tableWidgetNetwork->setVisible(false);
@@ -1383,8 +1383,28 @@
         } else if (tableWidgetNetwork && tableWidgetNetwork->isVisible()) {
             auto sel = tableWidgetNetwork->selectionModel()->selectedRows();
             if (sel.isEmpty()) return;
-                int row = sel.first().row();
-            devName = tableWidgetNetwork->item(row, 2) ? tableWidgetNetwork->item(row, 2)->text() : "";
+            int row = sel.first().row();
+            // 通过UserRole获取真实device name和connection name
+            QString realDevName = tableWidgetNetwork->item(row, 0)->data(Qt::UserRole).toString();
+            QString realConnName = tableWidgetNetwork->item(row, 0)->data(Qt::UserRole + 1).toString();
+            devName = realDevName;
+            // 优先通过连接名查找ConnectionInfo，如果找不到再通过设备名查找
+            bool foundByConnName = false;
+            for (const auto &conn : m_networkInfo->getAllConnections()) {
+                if (conn.name == realConnName) { 
+                    connInfo = conn; 
+                    foundByConnName = true;
+                    break; 
+                }
+            }
+            if (!foundByConnName) {
+                for (const auto &conn : m_networkInfo->getAllConnections()) {
+                    if (conn.device == realDevName) { 
+                        connInfo = conn; 
+                        break; 
+                    }
+                }
+            }
         }
         if (devName.isEmpty()) return;
         

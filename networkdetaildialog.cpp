@@ -48,7 +48,7 @@ void NetworkDetailDialog::setupUI()
 
     QFrame *line = new QFrame(this);
     line->setFrameShape(QFrame::HLine);
-    line->setStyleSheet("color: #e0e0e0; background: #e0e0e0;");
+    // line->setStyleSheet("color: #e0e0e0; background: #e0e0e0;"); // 让分割线自动适配主题
     line->setFixedHeight(1);
     mainLayout->addWidget(line);
 
@@ -69,12 +69,12 @@ void NetworkDetailDialog::setupUI()
     QFont tableFont("Microsoft YaHei", 10);
     table->setFont(tableFont);
     table->setAlternatingRowColors(true);
-    table->setStyleSheet(
-        "QTableWidget { background: white; border: none; alternate-background-color: #f7f7f7; } "
-        "QHeaderView::section { background: #f3f3f3; font-weight: bold; border: none; font-family: 'Microsoft YaHei'; font-size: 10pt; height: 28px; } "
-        "QTableWidget::item:selected { background: #0078d7; color: #fff; } "
-        "QTableWidget::item { padding: 6px 12px; font-family: 'Microsoft YaHei'; font-size: 10pt; color: #222; } "
-    );
+    // table->setStyleSheet(
+    //     "QTableWidget { background: white; border: none; alternate-background-color: #f7f7f7; } "
+    //     "QHeaderView::section { background: #f3f3f3; font-weight: bold; border: none; font-family: 'Microsoft YaHei'; font-size: 10pt; height: 28px; } "
+    //     "QTableWidget::item:selected { background: #0078d7; color: #fff; } "
+    //     "QTableWidget::item { padding: 6px 12px; font-family: 'Microsoft YaHei'; font-size: 10pt; color: #222; } "
+    // ); // 让表格自动适配主题
     table->horizontalHeader()->setFont(QFont("Microsoft YaHei", 10, QFont::Bold));
     table->setContentsMargins(0, 0, 0, 0);
     table->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::MinimumExpanding);
@@ -88,7 +88,7 @@ void NetworkDetailDialog::setupUI()
     // 表格下方加分割线
     QFrame *bottomLine = new QFrame(this);
     bottomLine->setFrameShape(QFrame::HLine);
-    bottomLine->setStyleSheet("color: #e0e0e0; background: #e0e0e0;");
+    // bottomLine->setStyleSheet("color: #e0e0e0; background: #e0e0e0;"); // 让分割线自动适配主题
     bottomLine->setFixedHeight(1);
     mainLayout->addWidget(bottomLine);
     mainLayout->addSpacing(8);
@@ -263,8 +263,6 @@ void NetworkDetailDialog::fillTable(const ConnectionInfo &conn, const DeviceInfo
             valItem->setToolTip(vals[i]);
             valItem->setText(vals[i]);
             valItem->setFont(QFont("微软雅黑", 10));
-            valItem->setForeground(QBrush(QColor("#222")));
-            valItem->setBackground(QBrush(QColor("#fff")));
             valItem->setWhatsThis("dns");
             valItem->setData(Qt::UserRole, vals[i]);
             valItem->setData(Qt::EditRole, vals[i]);

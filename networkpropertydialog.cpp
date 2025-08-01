@@ -35,34 +35,30 @@ NetworkPropertyDialog::NetworkPropertyDialog(const ConnectionInfo &connInfo, con
     mainLayout->setSpacing(10);
 
     // 设置窗体背景色
-    this->setStyleSheet("background:#F9F9F9;");
+    // this->setStyleSheet("background:#F9F9F9;"); // 移除背景色，交由系统主题适配
 
     // Windows风格按钮样式（更强优先级，边框加粗，全部!important，背景色#F3F3F3）
     QString btnStyle = R"(
 QPushButton {
     border: 1.5px solid #A0A0A0 !important;
-    background: #F3F3F3 !important;
     border-radius: 3px;
     padding: 2px 12px 2px 12px;
     min-width: 68px;
     min-height: 23px;
 }
 QPushButton:disabled {
-    color: #A0A0A0 !important;
-    background: #F5F5F5 !important;
     border: 1.5px solid #E0E0E0 !important;
 }
 QPushButton:hover, QPushButton:focus {
     border: 1.5px solid #3399FF !important;
-    background: #E6F0FA !important;
 }
 )";
-    this->setStyleSheet(this->styleSheet() + btnStyle);
+    // this->setStyleSheet(this->styleSheet() + btnStyle); // 移除按钮背景色，交由系统主题适配
 
     // 1. Tab栏
     QTabWidget *tabWidget = new QTabWidget(this);
     tabWidget->setFont(globalFont);
-    tabWidget->setStyleSheet("QTabWidget::pane { background: #F0F0F0; border: none; }");
+    // tabWidget->setStyleSheet("QTabWidget::pane { background: #F0F0F0; border: none; }"); // 移除Tab背景色
     QWidget *tabNetwork = new QWidget(this);
     QVBoxLayout *tabLayout = new QVBoxLayout(tabNetwork);
     tabLayout->setContentsMargins(0, 0, 0, 0);
@@ -73,11 +69,11 @@ QPushButton:hover, QPushButton:focus {
     // 2. 顶部"连接时使用"标题和分组（严格贴合Windows）
     QLabel *connTitle = new QLabel("连接时使用:", tabNetwork);
     connTitle->setFont(QFont("Microsoft YaHei", 10, QFont::Bold));
-    connTitle->setStyleSheet("color: #222; margin-bottom: 2px;");
+    connTitle->setStyleSheet("margin-bottom: 2px;");
     connTitle->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     tabLayout->addWidget(connTitle);
     QFrame *deviceFrame = new QFrame(tabNetwork);
-    deviceFrame->setStyleSheet("QFrame { border: 1px solid #C0C0C0; border-radius: 6px; background: #fff; }");
+    // deviceFrame->setStyleSheet("QFrame { border: 1px solid #C0C0C0; border-radius: 6px; background: #fff; }"); // 移除Frame背景色
     QHBoxLayout *deviceRow = new QHBoxLayout(deviceFrame);
     deviceRow->setContentsMargins(8, 6, 8, 6);
     deviceRow->setSpacing(8);
@@ -85,7 +81,7 @@ QPushButton:hover, QPushButton:focus {
     iconLabel->setPixmap(QIcon(":/icons/resources/net_connected.png").pixmap(24, 24));
     iconLabel->setFixedSize(28, 28);
     iconLabel->setFrameStyle(QFrame::NoFrame);
-    iconLabel->setStyleSheet("border:none;background:transparent;");
+    // iconLabel->setStyleSheet("border:none;background:transparent;"); // 移除背景色
     deviceRow->addWidget(iconLabel, 0, Qt::AlignVCenter);
     // 名称和描述同一行，内容区分
     QString nameText = !devInfo.name.isEmpty() ? devInfo.name : (!connInfo.device.isEmpty() ? connInfo.device : connInfo.name);
@@ -93,14 +89,14 @@ QPushButton:hover, QPushButton:focus {
     QLabel *labelName = new QLabel(nameText, deviceFrame);
     labelName->setFont(QFont("Microsoft YaHei", 10, QFont::Bold));
     labelName->setFrameStyle(QFrame::NoFrame);
-    labelName->setStyleSheet("color: #000000; background: transparent; border:none;");
+    // labelName->setStyleSheet("color: #000000; background: transparent; border:none;"); // 移除字体色和背景色
     labelName->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     labelName->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     deviceRow->addWidget(labelName, 0, Qt::AlignVCenter);
     QLabel *labelDesc = new QLabel(deviceFrame);
     labelDesc->setFont(globalFont);
     labelDesc->setFrameStyle(QFrame::NoFrame);
-    labelDesc->setStyleSheet("color: #666666; background: transparent; margin-left:8px; border:none;");
+    // labelDesc->setStyleSheet("color: #666666; background: transparent; margin-left:8px; border:none;"); // 让描述自动适配主题
     labelDesc->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     labelDesc->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     if (descText.isEmpty()) {
@@ -136,7 +132,7 @@ QPushButton:hover, QPushButton:focus {
     protocolList->setFixedHeight(140);
     // IPv4 - 始终启用，不可修改
     QListWidgetItem *item4 = new QListWidgetItem(QIcon(":/icons/resources/net_connected.png"), "Internet 协议版本 4 (TCP/IPv4)");
-    item4->setFlags(Qt::ItemIsEnabled); // 移除Qt::ItemIsUserCheckable，使其不可勾选
+    item4->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable); // 允许选中高亮但不可勾选
     item4->setCheckState(Qt::Checked);
     protocolList->addItem(item4);
     protocolItems["ipv4"] = item4;
@@ -184,14 +180,14 @@ QPushButton:hover, QPushButton:focus {
 
     QLabel *descTitle = new QLabel("描述", tabNetwork);
     descTitle->setFont(globalFont);
-    descTitle->setStyleSheet("color: #666666; background: transparent; padding-left:2px; margin-bottom:-7px;");
+    descTitle->setStyleSheet("color: #666666; background: transparent; padding-left:2px; margin-bottom:-7px;"); // 让描述标题自动适配主题
     descTitle->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
 
     QFrame *descFrame = new QFrame(tabNetwork);
     descFrame->setFrameShape(QFrame::Panel);
     descFrame->setFrameShadow(QFrame::Plain);
     descFrame->setLineWidth(1);
-    descFrame->setStyleSheet("QFrame { background: transparent; border: 1px solid #cccccc; }");
+    // descFrame->setStyleSheet("QFrame { background: transparent; border: 1px solid #cccccc; }"); // 让描述区边框自动适配主题
     QVBoxLayout *descLayout = new QVBoxLayout(descFrame);
     descLayout->setContentsMargins(10, 8, 10, 8);
     descLayout->setSpacing(0);
@@ -199,7 +195,7 @@ QPushButton:hover, QPushButton:focus {
     descLabel = new QLabel("选中协议后可点击属性进行详细配置。", descFrame);
     descLabel->setFont(globalFont);
     descLabel->setWordWrap(true);
-    descLabel->setStyleSheet("color: #444444; background: transparent;");
+    // descLabel->setStyleSheet("color: #444444; background: transparent;"); // 让描述内容自动适配主题
     descLayout->addWidget(descLabel);
 
     descBlockLayout->addWidget(descTitle);

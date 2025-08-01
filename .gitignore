@@ -36,6 +36,11 @@ dist/
 *.tar
 *.gz
 
+# DEB build
+deb_build/
+*.deb
+network-manager-gui_*.deb
+
 # System
 .DS_Store
 Thumbs.db
